@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Job Apply Autofill — easy apply which actually works</title>
+  <meta name="description" content="A Chrome extension that fills job application forms in one click and attaches your saved resume. Works on Workday, Greenhouse, Lever and SmartRecruiters. Your data never leaves your browser." />
+  <meta property="og:title" content="Quick Job Apply Autofill — easy apply which actually works" />
+  <meta property="og:description" content="Stop retyping your details on every job application. One click fills the form and attaches your resume. 100% local." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://easy-apply-which-works.vercel.app" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon32.png" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Quick Job Apply Autofill — home">
+        <img src="/icons/icon48.png" alt="" width="28" height="28" />
+        <span>Quick Apply</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a class="nav-github" href="https://github.com/Pritamawatade/Easy-apply-which-works" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </nav>
+      <a class="btn btn-primary btn-sm nav-cta" href="#install">Get the extension</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="badge">Chrome extension · free · open source</p>
+          <h1>Easy apply,<br />which <em>actually works.</em></h1>
+          <p class="lede">
+            Every job portal makes you retype the same name, email, phone and resume —
+            sometimes five times in one afternoon. Quick Apply Autofill fills the whole
+            form and attaches your resume in one click. Your details never leave your browser.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Get the extension</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hero-note">No account · No build step · Works on Workday, Greenhouse, Lever &amp; more</p>
+        </div>
+
+        <!-- Signature element: a job form that fills itself -->
+        <div class="demo" aria-hidden="true">
+          <div class="demo-window">
+            <div class="demo-chrome">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="demo-url">jobs.lever.co/acme/apply</span>
+            </div>
+            <div class="demo-body">
+              <p class="demo-title">Software Engineer — Application</p>
+              <div class="demo-field" data-fill>
+                <label>Full name</label>
+                <div class="demo-input"><span class="field-text"></span><span class="caret"></span></div>
+              </div>
+              <div class="demo-field" data-fill>
+                <label>Email</label>
+                <div class="demo-input"><span class="field-text"></span><span class="caret"></span></div>
+              </div>
+              <div class="demo-field" data-fill>
+                <label>Phone</label>
+                <div class="demo-input"><span class="field-text"></span><span class="caret"></span></div>
+              </div>
+              <div class="demo-field" data-fill>
+                <label>Resume / CV</label>
+                <div class="demo-input demo-file"><span class="field-text">pritam-awatade-resume.pdf</span><span class="ok">✓ attached</span></div>
+              </div>
+              <div class="demo-field" data-fill>
+                <label>Cover letter</label>
+                <div class="demo-input"><span class="field-text"></span><span class="caret"></span></div>
+              </div>
+              <div class="demo-btn-row">
+                <span class="demo-btn">Submit application</span>
+                <span class="demo-pill">Alt+Shift+F</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-toast" id="demoToast">27 fields filled · resume attached</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLATFORM STRIP ============ -->
+    <section class="strip" aria-label="Supported platforms">
+      <div class="strip-inner">
+        <span class="strip-label">Built for the forms you actually use</span>
+        <ul class="strip-list">
+          <li>Workday</li><li>Greenhouse</li><li>Lever</li><li>SmartRecruiters</li><li>LinkedIn Easy Apply</li><li>Custom forms</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ IN ACTION / POPUP MOCKUP ============ -->
+    <section class="section" id="how">
+      <div class="section-inner action-grid">
+        <div class="action-copy">
+          <header class="section-head" style="margin-bottom: 0;">
+            <h2>The extension that lives in your toolbar.</h2>
+            <p>
+              No dashboard to log into, no account to create. Save your details once in the
+              popup, pick your resume once, and every application after that is a single click.
+            </p>
+          </header>
+          <ul class="action-points">
+            <li><strong>Start Filling</strong> — fills every recognizable field on the page</li>
+            <li><strong>Upload Resume</strong> — attach just the file when a form only asks for that</li>
+            <li><strong>Open in tab / Side panel</strong> — keeps the popup alive while you switch windows</li>
+            <li><strong>Auto-saved drafts</strong> — your typing is never lost, even if the popup closes</li>
+          </ul>
+        </div>
+
+        <!-- Extension popup mockup -->
+        <div class="popup-demo" aria-hidden="true">
+          <div class="popup-window">
+            <div class="popup-head">
+              <img src="/icons/icon32.png" alt="" width="20" height="20" />
+              <span>Quick Job Apply Autofill</span>
+              <span class="popup-x">×</span>
+            </div>
+            <div class="popup-body">
+              <p class="popup-section">My info</p>
+              <div class="popup-field"><label>Full name</label><span>Pritam Awatade</span></div>
+              <div class="popup-field"><label>Email</label><span>pritamawatade.work@gmail.com</span></div>
+              <div class="popup-field"><label>Phone</label><span>+91 98765 43210</span></div>
+              <div class="popup-field"><label>Notice period</label><span>Immediate</span></div>
+              <p class="popup-section">Resume</p>
+              <div class="popup-resume">
+                <span class="resume-name">pritam-awatade-resume.pdf</span>
+                <span class="resume-meta">PDF · 240 KB</span>
+                <span class="resume-actions"><u>Replace</u> · <u>Remove</u></span>
+              </div>
+              <div class="popup-actions">
+                <span class="popup-btn primary">Start Filling</span>
+                <span class="popup-btn">Upload Resume</span>
+              </div>
+              <p class="popup-hint">Tip: press <kbd>Alt+Shift+F</kbd> to fill the page instantly</p>
+            </div>
+          </div>
+          <div class="popup-shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section section-alt" id="steps">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2>Save once. Apply everywhere.</h2>
+          <p>Three steps between you and a filled application.</p>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Save your profile</h3>
+            <p>Fill in 27 fields once — name, contact, work history, salary, skills, cover letter. Everything is stored locally in your browser.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Pick your resume once</h3>
+            <p>Choose your PDF, DOC or DOCX (up to 10&nbsp;MB) in the popup. It's kept locally and attached automatically every time.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Hit Start Filling</h3>
+            <p>Open any job form, click the extension and press <kbd>Start Filling</kbd> — or use <kbd>Alt+Shift+F</kbd>. Fields fill, resume attaches.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2>Small extension. Serious coverage.</h2>
+          <p>Built to survive the weird parts of real-world application forms.</p>
+        </header>
+        <ul class="features">
+          <li>
+            <h3>Smart field matching</h3>
+            <p>Recognizes labels, placeholders, <code>autocomplete</code> attributes and nearby text — not just exact field names.</p>
+          </li>
+          <li>
+            <h3>Modern site support</h3>
+            <p>Plain HTML, React, Angular, Vue, Shadow DOM, custom elements and iframes. Forms embedded in frames get filled too.</p>
+          </li>
+          <li>
+            <h3>Resume, attached automatically</h3>
+            <p>Finds the right file input by label, accept type, surrounding text and drag-and-drop zones — then attaches your saved resume.</p>
+          </li>
+          <li>
+            <h3>27 profile fields</h3>
+            <p>Name, email, phone, address, DOB, job title, CTC, notice period, LinkedIn, GitHub, skills, summary, work authorization and more.</p>
+          </li>
+          <li>
+            <h3>Stays open while you work</h3>
+            <p>Open in a tab or the side panel keeps the UI alive. Unsaved typing is auto-saved as a draft.</p>
+          </li>
+          <li>
+            <h3>Keyboard-first</h3>
+            <p><kbd>Alt+Shift+F</kbd> fills the current page, <kbd>Alt+Shift+A</kbd> opens the popup. Rebind them at <code>chrome://extensions/shortcuts</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PRIVACY ============ -->
+    <section class="privacy">
+      <div class="privacy-inner">
+        <div class="privacy-copy">
+          <h2>Your data never leaves your browser.</h2>
+          <p>
+            Profile and resume live in <code>chrome.storage.local</code> on your own
+            machine. No accounts, no analytics, no servers, nothing uploaded or tracked.
+            What you save is what gets filled — nowhere else.
+          </p>
+          <a class="btn btn-ghost" href="https://github.com/Pritamawatade/Easy-apply-which-works#privacy" target="_blank" rel="noopener">Read the privacy notes</a>
+        </div>
+        <div class="privacy-card" aria-hidden="true">
+          <div class="privacy-row"><span>Where data lives</span><strong>chrome.storage.local</strong></div>
+          <div class="privacy-row"><span>Servers contacted</span><strong>None</strong></div>
+          <div class="privacy-row"><span>Analytics / tracking</span><strong>None</strong></div>
+          <div class="privacy-row"><span>Account required</span><strong>No</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INSTALL ============ -->
+    <section class="section section-alt" id="install">
+      <div class="section-inner">
+        <header class="section-head">
+          <h2>Up and running in under a minute.</h2>
+          <p>No build step, no dependencies, no npm install.</p>
+        </header>
+        <ol class="install-steps">
+          <li><span class="step-num">1</span><p>Clone the repo: <code>git clone https://github.com/Pritamawatade/Easy-apply-which-works.git</code></p></li>
+          <li><span class="step-num">2</span><p>Open <code>chrome://extensions</code> and turn on <strong>Developer mode</strong></p></li>
+          <li><span class="step-num">3</span><p>Click <strong>Load unpacked</strong> and select the project folder</p></li>
+          <li><span class="step-num">4</span><p>Pin the extension from the puzzle icon in the toolbar</p></li>
+          <li><span class="step-num">5</span><p>Open a job form → click the icon → <strong>Start Filling</strong></p></li>
+        </ol>
+        <div class="install-actions">
+          <a class="btn btn-primary" href="https://github.com/Pritamawatade/Easy-apply-which-works" target="_blank" rel="noopener">Clone on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/Pritamawatade/Easy-apply-which-works#troubleshooting" target="_blank" rel="noopener">Troubleshooting</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="#top">
+        <img src="/icons/icon32.png" alt="" width="22" height="22" />
+        <span>Quick Job Apply Autofill</span>
+      </a>
+      <p>Works on Chrome and any Chromium browser — Edge, Brave, Arc. MIT licensed.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Pritamawatade/Easy-apply-which-works" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Pritamawatade/Easy-apply-which-works/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
